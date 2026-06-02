@@ -1,0 +1,3121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rotary South Pacific WASH Scholarship — E-Club of WASH, District 9999. Supporting a Master in Integrated Water Management at Griffith University's International WaterCentre." />
+  <title>WASH Scholarship | E-Club of WASH, District 9999</title>
+  <!-- Favicon idêntico ao rotary.org -->
+  <link rel="icon" type="image/png" href="https://www.rotary.org/sites/all/themes/rotary_rotaryorg/images/favicons/favicon-32x32.png" />
+
+  <!-- Google Fonts: Open Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Embedded CSS (formerly styles.css) -->
+  <style>
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: #1A1A2E;
+  background: #FFFFFF;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: Georgia, serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================
+   LAYOUT UTILITIES
+============================================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container--narrow {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   SECTION LABEL UTILITY
+============================================================ */
+.section-label {
+  display: block;
+  color: #00BFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* ============================================================
+   GOLD UNDERLINE BAR
+============================================================ */
+.gold-bar {
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: #F7A81B;
+  border-radius: 2px;
+  margin: 14px auto 0;
+}
+
+.gold-bar--left {
+  margin-left: 0;
+}
+
+.gold-bar--wide {
+  width: 80px;
+  height: 5px;
+  border-radius: 3px;
+  margin: 18px 0;
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+#site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #FFFFFF;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10);
+  transition: padding 0.3s ease, height 0.3s ease;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  transition: height 0.3s ease;
+}
+
+/* Shrunk state on scroll */
+#site-header.scrolled .nav-inner {
+  height: 58px;
+}
+
+/* Logo */
+.club-logo {
+  height: 52px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Nav links container */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: #00629B;
+  font-weight: 600;
+  font-size: 0.92rem;
+  font-family: 'Open Sans', sans-serif;
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links li a:hover {
+  color: #F7A81B;
+}
+
+/* Active nav link — WASH Scholarship */
+.nav-links li a.nav-active {
+  color: #F7A81B;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #00629B;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+/* Hamburger to X animation */
+.nav-hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav-hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile dropdown nav */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-top: 1px solid #e8e8e8;
+  padding: 12px 24px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+}
+
+.mobile-nav.is-open {
+  display: flex;
+}
+
+.mobile-nav a {
+  color: #00629B;
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  transition: color 0.2s ease;
+  display: block;
+}
+
+.mobile-nav a:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav a:hover {
+  color: #F7A81B;
+}
+
+.mobile-nav a.nav-active {
+  color: #F7A81B;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ============================================================
+   SECTION 2: PARTNER LOGOS HERO BANNER
+============================================================ */
+#partner-logos {
+  background: #FFFFFF;
+  padding: 48px 0 32px;
+  margin-top: 72px; /* offset for fixed nav */
+}
+
+.partner-logos-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.partner-logo {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.partner-divider {
+  width: 1px;
+  height: 80px;
+  background: #dddddd;
+  flex-shrink: 0;
+}
+
+.partner-separator {
+  border: none;
+  border-bottom: 2px solid #F7A81B;
+  max-width: 200px;
+  margin: 32px auto 0;
+}
+
+/* ============================================================
+   SECTION 3: HEADLINE ANNOUNCEMENT + VIDEO
+============================================================ */
+#headline-video {
+  background: #FFFFFF;
+  padding: 56px 0 64px;
+}
+
+.headline-video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Left column — Announcement */
+.announcement-label {
+  color: #00BFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 20px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.announcement-line1 {
+  font-family: Georgia, serif;
+  color: #0D2B4E;
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  display: block;
+}
+
+.announcement-spacer-sm {
+  margin: 10px 0;
+}
+
+.announcement-line2 {
+  font-family: Georgia, serif;
+  color: #00629B;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.3;
+  display: block;
+}
+
+.announcement-line3 {
+  font-family: Georgia, serif;
+  color: #0D2B4E;
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: italic;
+  display: block;
+}
+
+.announcement-line4 {
+  font-family: Georgia, serif;
+  color: #0D2B4E;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  display: block;
+}
+
+.announcement-spacer-xs {
+  margin: 8px 0;
+}
+
+.announcement-line5 {
+  font-family: Georgia, serif;
+  color: #0D2B4E;
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: italic;
+  display: block;
+}
+
+.announcement-rule {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 28px 0;
+}
+
+.announcement-note {
+  font-family: 'Open Sans', sans-serif;
+  color: #666666;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   VIDEO PLAYER WITH FALLBACK
+============================================================ */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  background: #000;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#scholarship-video-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-fallback-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0D2B4E 0%, #1A1A2E 100%);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 24px;
+  z-index: 2;
+}
+
+.video-fallback-overlay.is-visible {
+  display: flex;
+}
+
+.video-fallback-icon {
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.08); }
+}
+
+.video-fallback-heading {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #FFFFFF;
+}
+
+.video-fallback-sub {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.video-fallback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #FF0000;
+  color: #FFFFFF;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 16px rgba(255, 0, 0, 0.35);
+}
+
+.video-fallback-btn:hover {
+  background: #CC0000;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.45);
+}
+
+.video-caption {
+  text-align: center;
+  color: #888888;
+  font-size: 0.8rem;
+  margin-top: 12px;
+  font-style: italic;
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* ============================================================
+   SECTION 4: SCHOLAR SPOTLIGHT
+============================================================ */
+#scholar-spotlight {
+  background: #F4F6F9;
+  padding: 80px 0;
+}
+
+.scholar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+/* Scholar name badge */
+.scholar-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #00629B, #003F6B);
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.scholar-para {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1rem;
+  color: #0D2B4E;
+  line-height: 1.85;
+}
+
+.scholar-spacer {
+  margin: 20px 0;
+}
+
+/* Pull quote */
+.pull-quote {
+  border-left: 5px solid #F7A81B;
+  background: #FFFBF0;
+  border-radius: 0 8px 8px 0;
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+
+.pull-quote-mark {
+  font-family: Georgia, serif;
+  color: #F7A81B;
+  font-size: 4rem;
+  line-height: 0.5;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.pull-quote-text {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #0D2B4E;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.pull-quote-attr {
+  font-family: 'Open Sans', sans-serif;
+  color: #666666;
+  font-size: 0.85rem;
+  margin-top: 12px;
+  display: block;
+}
+
+.scholar-para-sm {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #444444;
+  line-height: 1.85;
+  margin-top: 20px;
+}
+
+/* Info pills */
+.info-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.info-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.info-pill--blue {
+  background: #EEF6FB;
+  color: #00629B;
+}
+
+.info-pill--gold {
+  background: #FFF8E7;
+  color: #D4890F;
+}
+
+/* Scholar photo */
+.scholar-photo-container {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.scholar-photo-accent {
+  height: 6px;
+  background: linear-gradient(90deg, #00629B, #00BFFF, #F7A81B);
+}
+
+.scholar-photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 18px;
+  background: linear-gradient(transparent, rgba(0, 30, 60, 0.85));
+}
+
+.scholar-caption-name {
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: 'Open Sans', sans-serif;
+  display: block;
+}
+
+.scholar-caption-role {
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  font-family: 'Open Sans', sans-serif;
+  display: block;
+}
+
+/* ============================================================
+   SECTION 5: ACTION BUTTONS
+============================================================ */
+#action-buttons {
+  background: #FFFFFF;
+  padding: 64px 0;
+}
+
+.buttons-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 560px;
+  margin: 40px auto 0;
+}
+
+/* Base card button */
+.card-btn {
+  border-radius: 10px;
+  padding: 20px 28px;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.card-btn:hover {
+  transform: translateY(-4px);
+}
+
+/* Button 1 — Teal/Green — WASH in South Pacific */
+.card-btn--teal {
+  background: linear-gradient(135deg, #00897B 0%, #00574B 100%);
+  box-shadow: 0 6px 24px rgba(0, 137, 123, 0.35);
+  color: #FFFFFF;
+}
+
+.card-btn--teal:hover {
+  box-shadow: 0 12px 36px rgba(0, 137, 123, 0.48);
+}
+
+/* Button 2 — Rotary Down Under */
+.card-btn--blue {
+  background: linear-gradient(135deg, #00629B 0%, #003F6B 100%);
+  box-shadow: 0 6px 24px rgba(0, 98, 155, 0.35);
+  color: #FFFFFF;
+}
+
+.card-btn--blue:hover {
+  box-shadow: 0 12px 36px rgba(0, 98, 155, 0.45);
+}
+
+/* Button 3 — IWC */
+.card-btn--gold {
+  background: #F0F4F8;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+  color: #1A1A2E;
+  border: 1px solid #D8E2EC;
+}
+
+.card-btn--gold:hover {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+}
+
+/* Button 4 — IHE Delft */
+.card-btn--dark {
+  background: linear-gradient(135deg, #0D2B4E 0%, #1A4A7A 100%);
+  box-shadow: 0 6px 24px rgba(13, 43, 78, 0.35);
+  color: #FFFFFF;
+}
+
+.card-btn--dark:hover {
+  box-shadow: 0 12px 36px rgba(13, 43, 78, 0.50);
+}
+
+.card-btn-label {
+  font-size: 0.8rem;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.card-btn--blue .card-btn-label,
+.card-btn--dark .card-btn-label,
+.card-btn--teal .card-btn-label {
+  opacity: 0.85;
+}
+
+.card-btn--gold .card-btn-label {
+  opacity: 0.65;
+}
+
+.card-btn-title {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card-btn-arrow {
+  opacity: 0.7;
+}
+
+.card-btn--gold .card-btn-arrow {
+  opacity: 0.5;
+}
+
+/* ============================================================
+   SECTION 6: SCHOLARSHIP DETAILS
+============================================================ */
+#scholarship-details {
+  background: #FFFFFF;
+  padding: 80px 0;
+}
+
+.details-body {
+  font-family: 'Open Sans', sans-serif;
+  color: #0D2B4E;
+  line-height: 1.85;
+  font-size: 1rem;
+  margin-top: 40px;
+}
+
+.details-recruitment-notice {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.05rem;
+  color: #00629B;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 28px;
+}
+
+/* ============================================================
+   SECTION 7: APPLICATION TIMELINE
+============================================================ */
+#timeline {
+  background: #F4F6F9;
+  padding: 80px 0;
+}
+
+.timeline-list {
+  list-style: none;
+  position: relative;
+  margin-top: 48px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0;
+  position: relative;
+  /* Animation initial state */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.timeline-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Left date column */
+.timeline-date {
+  width: 150px;
+  min-width: 150px;
+  text-align: right;
+  padding-right: 24px;
+  padding-top: 4px;
+  font-weight: 700;
+  color: #00629B;
+  font-size: 0.9rem;
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* Center line column */
+.timeline-spine {
+  width: 24px;
+  min-width: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  background: #F7A81B;
+  border-radius: 50%;
+  border: 2px solid #00629B;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.timeline-line {
+  width: 2px;
+  background: #00629B;
+  flex: 1;
+  min-height: 20px;
+}
+
+/* Connector above dot */
+.timeline-line-top {
+  width: 2px;
+  background: #00629B;
+  flex: 0 0 0;
+  height: 0;
+}
+
+/* Full spine for each item: line from previous dot down to this dot */
+.timeline-spine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: #00629B;
+  bottom: 0;
+  z-index: 1;
+}
+
+.timeline-item:last-child .timeline-spine::before {
+  bottom: auto;
+  height: 18px;
+}
+
+/* Right content card */
+.timeline-content {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  margin-bottom: 20px;
+  margin-left: 16px;
+  color: #0D2B4E;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.timeline-content-date-mobile {
+  display: none;
+  font-weight: 700;
+  color: #00629B;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+/* ============================================================
+   SECTION 8: ADDITIONAL SCHOLARSHIP INFO
+============================================================ */
+#scholarship-info {
+  background: #FFFFFF;
+  padding: 72px 0;
+}
+
+.info-box {
+  background: #EEF6FB;
+  border-radius: 10px;
+  border-left: 5px solid #00629B;
+  padding: 32px 36px;
+  margin-bottom: 36px;
+}
+
+.info-box-title {
+  font-family: Georgia, serif;
+  color: #00629B;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.info-box-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: #0D2B4E;
+}
+
+.info-outcome {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1rem;
+  color: #0D2B4E;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.info-recruitment {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #0D2B4E;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.info-more {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #0D2B4E;
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.info-link {
+  color: #00629B;
+  font-weight: 600;
+  transition: text-decoration 0.2s ease;
+}
+
+.info-link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   SECTION 9: CONTACT
+============================================================ */
+#contact {
+  background: #F4F6F9;
+  padding: 72px 0;
+}
+
+.contact-intro {
+  font-family: 'Open Sans', sans-serif;
+  color: #0D2B4E;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  max-width: 680px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 28px 24px;
+  text-align: center;
+  border-top: 4px solid #00629B;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Nomes maiores e sem ícone (alteração aplicada) */
+.contact-name {
+  font-family: Georgia, serif;
+  color: #0D2B4E;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.contact-club {
+  font-family: 'Open Sans', sans-serif;
+  color: #00629B;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 6px;
+  display: block;
+}
+
+.contact-email-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #00629B;
+  font-size: 0.875rem;
+  font-family: 'Open Sans', sans-serif;
+  margin-top: 8px;
+  transition: text-decoration 0.2s ease;
+  word-break: break-all;
+}
+
+.contact-email-link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   SECTION 10: FOOTER
+============================================================ */
+#site-footer {
+  background: #1A1A2E;
+  color: #FFFFFF;
+  padding: 56px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.footer-logo {
+  height: 52px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  display: block;
+}
+
+.footer-district {
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-family: 'Open Sans', sans-serif;
+  margin-top: 16px;
+}
+
+.footer-motto {
+  color: #F7A81B;
+  font-style: italic;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  display: block;
+}
+
+.footer-desc {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  margin-top: 14px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.footer-col-title {
+  color: #FFFFFF;
+  font-weight: 700;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  border-bottom: 2px solid #F7A81B;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li a {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.9rem;
+  display: block;
+  padding: 5px 0;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.footer-links li a:hover {
+  color: #F7A81B;
+}
+
+.footer-links li a.footer-active {
+  color: #F7A81B;
+}
+
+/* Footer bottom bar */
+.footer-bottom {
+  border-top: 2px solid #F7A81B;
+  margin-top: 48px;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* ============================================================
+   SECTION TITLE SHARED STYLES
+============================================================ */
+.section-title {
+  font-family: Georgia, serif;
+  color: #0D2B4E;
+  font-weight: 700;
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+/* ============================================================
+   PULL QUOTE SHARED STYLE (also used in Section 8)
+============================================================ */
+.quote-block {
+  border-left: 5px solid #F7A81B;
+  background: #FFFBF0;
+  border-radius: 0 8px 8px 0;
+  padding: 24px 28px;
+  margin-bottom: 32px;
+}
+
+.quote-block-text {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #0D2B4E;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.quote-block-attr {
+  font-family: 'Open Sans', sans-serif;
+  color: #666666;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  display: block;
+}
+
+/* ============================================================
+   MISC UTILITIES
+============================================================ */
+.text-center {
+  text-align: center;
+}
+
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mt-40 { margin-top: 40px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-40 { margin-bottom: 40px; }
+
+/* ============================================================
+   MODAL SYSTEM
+============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 20, 40, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 12px;
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border-top: 5px solid #F7A81B;
+  padding: 48px 48px 40px;
+  transform: translateY(16px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.is-open .modal-box {
+  transform: translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #555555;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #0D2B4E;
+  background: #f0f0f0;
+}
+
+.modal-title {
+  font-family: Georgia, serif;
+  color: #0D2B4E;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 24px;
+  padding-right: 40px;
+}
+
+.modal-body {
+  font-family: 'Open Sans', sans-serif;
+  color: #0D2B4E;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.modal-body p {
+  margin-bottom: 16px;
+}
+
+.modal-section-heading {
+  font-family: Georgia, serif;
+  color: #00629B;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 28px 0 12px;
+}
+
+.modal-two-col-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  list-style: none;
+  margin: 12px 0 16px;
+}
+
+.modal-two-col-list li {
+  padding-left: 18px;
+  position: relative;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.92rem;
+  color: #0D2B4E;
+  line-height: 1.6;
+}
+
+.modal-two-col-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #F7A81B;
+  font-weight: 700;
+}
+
+.modal-single-list {
+  list-style: none;
+  margin: 12px 0 16px;
+}
+
+.modal-single-list li {
+  padding-left: 18px;
+  position: relative;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.92rem;
+  color: #0D2B4E;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.modal-single-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #F7A81B;
+  font-weight: 700;
+}
+
+.modal-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.modal-card {
+  background: #EEF6FB;
+  border-radius: 8px;
+  padding: 18px 20px;
+  border-left: 4px solid #00629B;
+}
+
+.modal-card-title {
+  font-family: Georgia, serif;
+  color: #00629B;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-card-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.875rem;
+  color: #0D2B4E;
+  line-height: 1.65;
+}
+
+.modal-quote {
+  border-left: 5px solid #F7A81B;
+  background: #FFFBF0;
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.modal-quote-text {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #0D2B4E;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.modal-quote-attr {
+  font-family: 'Open Sans', sans-serif;
+  color: #666666;
+  font-size: 0.82rem;
+  margin-top: 10px;
+  display: block;
+}
+
+.modal-video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.modal-video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.modal-alumni-item {
+  margin-bottom: 20px;
+}
+
+.modal-alumni-title {
+  font-family: Georgia, serif;
+  color: #00629B;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.modal-alumni-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #0D2B4E;
+  line-height: 1.7;
+}
+
+.modal-cta-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #0D2B4E;
+  margin-top: 24px;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   ÍCONES BRANCOS NOS BOTÕES "LEARN ABOUT" E "IHE DELFT"
+   (Aplica filtro para transformar imagens escuras em branco)
+============================================================ */
+.card-btn--teal img,
+.card-btn--dark img {
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================================
+   RESPONSIVE — 768px breakpoint (Tablet)
+============================================================ */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-links {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  /* Partner logos — hide divider on mobile */
+  .partner-divider {
+    display: none;
+  }
+
+  /* Headline + video grid — single column */
+  .headline-video-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Scholar grid — single column, text first */
+  .scholar-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Action buttons — 2x2 grid becomes single column */
+  .buttons-row {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .card-btn {
+    max-width: 100%;
+    min-width: auto;
+  }
+
+  /* Timeline — mobile layout */
+  .timeline-date {
+    display: none;
+  }
+
+  .timeline-spine {
+    display: none;
+  }
+
+  .timeline-content {
+    margin-left: 0;
+    border-left: 4px solid #00629B;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .timeline-content-date-mobile {
+    display: block;
+  }
+
+  .timeline-item {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  /* Contact grid — single column */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer grid — single column */
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — 1024px breakpoint (Small Desktop)
+============================================================ */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .nav-links li a {
+    font-size: 0.82rem;
+    padding: 6px 6px;
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-box {
+    padding: 32px 20px 28px;
+  }
+
+  .modal-two-col-list,
+  .modal-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+
+  <!-- Additional styles for the donation modal (only new rules) -->
+  <style>
+    /* Donate button styling (replaces the old link) */
+    .donate-btn {
+      display: inline-block;
+      background: #00629B;
+      color: #FFFFFF;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 52px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0, 98, 155, 0.38);
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      margin: 32px 0;
+    }
+
+    .donate-btn:hover {
+      background: #003F6B;
+      box-shadow: 0 12px 36px rgba(0, 98, 155, 0.5);
+      transform: translateY(-3px);
+    }
+
+    /* Donation modal custom layout */
+    .donate-modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+
+    .donate-image-side {
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .donate-form-side {
+      padding: 48px 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .donate-form-title {
+      font-family: Georgia, serif;
+      color: #0D2B4E;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .donate-form-subtitle {
+      font-family: 'Open Sans', sans-serif;
+      color: #444444;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .amount-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .amount-btn {
+      flex: 1;
+      min-width: 80px;
+      background: #EEF6FB;
+      border: 2px solid transparent;
+      color: #00629B;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .amount-btn:hover,
+    .amount-btn.selected {
+      border-color: #F7A81B;
+      background: #FFF8E7;
+      color: #0D2B4E;
+    }
+
+    .custom-amount-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .custom-amount-wrap label {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      color: #0D2B4E;
+      white-space: nowrap;
+    }
+
+    .custom-amount-input {
+      width: 120px;
+      padding: 10px 12px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1rem;
+      border: 2px solid #D8E2EC;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .custom-amount-input:focus {
+      border-color: #00629B;
+    }
+
+    .donate-paypal-btn {
+      display: inline-block;
+      background: #FFC439;
+      color: #1A1A2E;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      margin-top: 8px;
+    }
+
+    .donate-paypal-btn:hover {
+      background: #F2B720;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    }
+
+    .donate-note {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.75rem;
+      color: #888888;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .donate-modal-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .donate-image-side {
+        display: none; /* hide image on mobile for cleaner layout */
+      }
+      .donate-form-side {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER / NAVIGATION
+  ============================================================ -->
+  <header id="site-header" role="banner">
+    <nav class="nav-inner" role="navigation" aria-label="Main navigation">
+      <!-- Club Logo -->
+      <a href="#" aria-label="E-Club of WASH, District 9999 — Home">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/3e1bb0f4-2363-4264-a3ed-dd233f20e66f/PastedGraphic-1.png?format=1500w"
+          alt="E-Club of WASH, District 9999 - Rotary International"
+          class="club-logo"
+        />
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links" role="list">
+        <li><a href="https://www.rotarywashclub.org/" target="_blank" rel="noopener noreferrer">Home</a></li>
+        <li><a href="https://www.rotarywashclub.org/schedule-1" target="_blank" rel="noopener noreferrer">Schedule and Events</a></li>
+        <li><a href="#partner-logos" class="nav-active" aria-current="page">WASH Scholarship</a></li>
+        <li><a href="https://www.rotarywashclub.org/recent-speakers" target="_blank" rel="noopener noreferrer">Recent Speakers</a></li>
+        <li><a href="https://www.rotarywashclub.org/gallery" target="_blank" rel="noopener noreferrer">Gallery</a></li>
+        <li><a href="https://www.rotarywashclub.org/contact" target="_blank" rel="noopener noreferrer">Contact</a></li>
+      </ul>
+
+      <!-- Hamburger Button (mobile) -->
+      <button
+        class="nav-hamburger"
+        id="nav-hamburger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Navigation -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" role="navigation">
+      <a href="https://www.rotarywashclub.org/" target="_blank" rel="noopener noreferrer">Home</a>
+      <a href="https://www.rotarywashclub.org/schedule-1" target="_blank" rel="noopener noreferrer">Schedule and Events</a>
+      <a href="#partner-logos" class="nav-active" aria-current="page">WASH Scholarship</a>
+      <a href="https://www.rotarywashclub.org/recent-speakers" target="_blank" rel="noopener noreferrer">Recent Speakers</a>
+      <a href="https://www.rotarywashclub.org/gallery" target="_blank" rel="noopener noreferrer">Gallery</a>
+      <a href="https://www.rotarywashclub.org/contact" target="_blank" rel="noopener noreferrer">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       SECTION 2: PAGE HERO BANNER — PARTNER LOGOS
+  ============================================================ -->
+  <section id="partner-logos" aria-label="Partnership logos">
+    <div class="container">
+      <div class="partner-logos-row">
+        <!-- IWC Logo -->
+        <img
+          src="https://iili.io/Bs8rl6P.jpg"
+          alt="International WaterCentre - Griffith University"
+          class="partner-logo"
+        />
+
+        <!-- Vertical divider (hidden on mobile via CSS) -->
+        <div class="partner-divider" aria-hidden="true"></div>
+
+        <!-- South Pacific Logo -->
+        <img
+          src="https://iili.io/Bsrc8qQ.png"
+          alt="Rotary South Pacific"
+          class="partner-logo"
+        />
+      </div>
+      <!-- Gold separator line -->
+      <hr class="partner-separator" aria-hidden="true" />
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 3: HEADLINE ANNOUNCEMENT + VIDEO
+  ============================================================ -->
+  <section id="headline-video" aria-label="WASH Scholarship announcement and video">
+    <div class="container">
+      <div class="headline-video-grid">
+
+        <!-- LEFT: Headline Announcement -->
+        <div class="announcement-col">
+          <span class="announcement-label">Inaugural Scholarship</span>
+
+          <span class="announcement-line1">District 9620 Helps Launch Inaugural</span>
+          <div class="announcement-spacer-sm" aria-hidden="true"></div>
+          <span class="announcement-line2">Rotary South Pacific WASH Scholarship</span>
+
+          <!-- Gold underline bar -->
+          <span class="gold-bar gold-bar--left gold-bar--wide" aria-hidden="true"></span>
+
+          <span class="announcement-line3">to support a</span>
+          <div class="announcement-spacer-xs" aria-hidden="true"></div>
+          <span class="announcement-line4">Master in Integrated Water Management</span>
+          <div class="announcement-spacer-xs" aria-hidden="true"></div>
+          <span class="announcement-line5">at Griffith University's International WaterCentre</span>
+
+          <hr class="announcement-rule" aria-hidden="true" />
+
+          <p class="announcement-note">
+            This landmark scholarship represents a strategic partnership between The Rotary Foundation, Rotary South Pacific, District 9620, the E-Club of WASH (D9999), and Griffith University's International WaterCentre — for advancing professional WASH capacity across the South Pacific.
+          </p>
+        </div>
+
+        <!-- RIGHT: Video Player -->
+        <div class="video-col">
+          <div class="video-wrapper" id="video-wrapper">
+            <video
+              controls
+              preload="metadata"
+              poster="https://img.youtube.com/vi/IK6XXQxyKgA/maxresdefault.jpg"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px;"
+              aria-label="WASH Scholarship Introduction Video"
+            >
+              <source
+                src="https://res.cloudinary.com/dmj8jqwud/video/upload/v1779544910/Patrick_Pagkale_Rotary_South_Pacific_WASH_Scholarship.publer.com_i6fqd8.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <p class="video-caption">Inaugural Rotary South Pacific WASH Scholarship Recipient</p>
+        </div>
+
+      </div><!-- /.headline-video-grid -->
+    </div><!-- /.container -->
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 4: SCHOLAR SPOTLIGHT
+  ============================================================ -->
+  <section id="scholar-spotlight" aria-label="Inaugural Scholar spotlight">
+    <div class="container">
+      <!-- Section header -->
+      <div class="text-center">
+        <h2 class="section-title section-title--center" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">Meet Our First Scholar</h2>
+        <span class="gold-bar" aria-hidden="true" style="margin: 14px auto 0;"></span>
+      </div>
+
+      <!-- Two-column grid -->
+      <div class="scholar-grid">
+
+        <!-- LEFT: Scholar Text -->
+        <div class="scholar-text-col">
+          <span class="scholar-badge">Patrick Pagkale — Fiji</span>
+
+          <p class="scholar-para">
+            Patrick Pagkale, from the Island of Fiji, and sponsored by the Rotary Club of Suva Peninsula, has been selected as the inaugural Rotary South Pacific WASH Scholarship recipient and will begin his studies at Griffith University's International WaterCentre in July, 2026.
+          </p>
+
+          <div class="scholar-spacer" aria-hidden="true"></div>
+
+          <!-- Pull Quote -->
+          <blockquote class="pull-quote">
+            <span class="pull-quote-mark" aria-hidden="true">"</span>
+            <p class="pull-quote-text">
+              Upon completion of my Master of Integrated Water Management (MIWM), I see my role as strengthening the resilience and leadership of WASH in Pacific Communities so they can shape and secure their own safe water future. My main focus will be building local skills and confidence — supporting water operators, village committees, and community leaders with knowledge and tools to manage and maintain their WASH systems independently.
+            </p>
+            <span class="pull-quote-attr">— Patrick Pagkale, Inaugural Rotary South Pacific WASH Scholar</span>
+          </blockquote>
+        </div><!-- /.scholar-text-col -->
+
+        <!-- RIGHT: Scholar Photo + transferred text -->
+        <div class="scholar-photo-col">
+          <div class="scholar-photo-container">
+            <!-- Top accent strip -->
+            <div class="scholar-photo-accent" aria-hidden="true"></div>
+            <!-- Photo -->
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/41fa6972-7b65-4551-9dc4-8b7b290d3def/Patrick2.jpg"
+              alt="Patrick Pagkale - Inaugural Rotary South Pacific WASH Scholar"
+              style="width:100%;display:block;object-fit:cover;object-position:center top;"
+            />
+            <!-- Caption overlay -->
+            <div class="scholar-photo-caption">
+              <span class="scholar-caption-name">Patrick Pagkale</span>
+              <span class="scholar-caption-role">Inaugural WASH Scholar | Fiji</span>
+            </div>
+          </div>
+
+          <!-- Texto transferido da coluna esquerda -->
+          <p class="scholar-para-sm" style="margin-top: 24px;">
+            When asked where he saw himself after completing his studies, Patrick first thanked Rotary for the opportunity before sharing his vision for transforming water management capacity across Pacific island communities.
+          </p>
+
+          <div class="info-pills" style="margin-top: 24px;">
+            <!-- Pill 1: Griffith / July 2026 -->
+            <span class="info-pill info-pill--blue">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00629B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+              Griffith University — July 2026
+            </span>
+            <!-- Pill 2: Fiji -->
+            <span class="info-pill info-pill--gold">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4890F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Fiji, South Pacific
+            </span>
+          </div>
+        </div><!-- /.scholar-photo-col -->
+
+      </div><!-- /.scholar-grid -->
+    </div><!-- /.container -->
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 5: ACTION BUTTONS
+  ============================================================ -->
+  <section id="action-buttons" aria-label="Further reading and resources" style="padding-top: 40px;">
+    <div class="container--narrow">
+      <div class="text-center">
+        <span class="section-label">Learn More</span>
+        <h2 class="section-title section-title--center" style="font-size: 1.6rem;">Explore Further</h2>
+        <span class="gold-bar" aria-hidden="true" style="margin: 14px auto 0;"></span>
+      </div>
+
+      <!-- Buttons Row -->
+      <div class="buttons-row">
+
+        <!-- Button 1: WASH Needs in South Pacific (modal) — Ícone branco -->
+        <button
+          class="card-btn card-btn--teal"
+          aria-label="Learn about WASH Needs in the South Pacific"
+          aria-haspopup="dialog"
+          onclick="openModal('wash-modal')"
+        >
+          <img
+            src="https://iili.io/CJRAO6F.png"
+            alt="WASH in South Pacific icon"
+            width="36"
+            height="36"
+            style="object-fit: contain; display: block;"
+            loading="lazy"
+          />
+          <span class="card-btn-label">Learn About</span>
+          <span class="card-btn-title">WASH Needs in South Pacific</span>
+          <svg class="card-btn-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+
+        <!-- Button 2: Rotary Down Under Article -->
+        <a href="https://epubs.media/rotarydownunder/ezine/2026/688/index.html?page=34" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--blue" aria-label="Read the Rotary Down Under Article">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+            <path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>
+          </svg>
+          <span class="card-btn-label">Read More in the</span>
+          <span class="card-btn-title">Rotary Down Under Article</span>
+          <svg class="card-btn-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+
+        <!-- Button 3: Why the International WaterCentre (IWC)? (modal) -->
+        <button
+          class="card-btn card-btn--gold"
+          aria-label="Why the International WaterCentre (IWC)?"
+          aria-haspopup="dialog"
+          onclick="openModal('iwc-modal')"
+        >
+          <img
+            src="https://iili.io/BsrYKBV.png"
+            alt="International WaterCentre logo"
+            width="36"
+            height="36"
+            style="object-fit: contain; display: block;"
+            loading="lazy"
+          />
+          <span class="card-btn-label">Visit the</span>
+          <span class="card-btn-title">Why the International WaterCentre (IWC)?</span>
+          <svg class="card-btn-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+
+        <!-- Button 4: IHE Delft WASH Scholarships (modal) — Ícone branco -->
+        <button
+          class="card-btn card-btn--dark"
+          aria-label="Rotary IHE Delft WASH Scholars are Making an Impact"
+          aria-haspopup="dialog"
+          onclick="openModal('ihe-modal')"
+        >
+          <img
+            src="https://iili.io/CJR5Tzl.png"
+            alt="IHE Delft WASH Scholarships icon"
+            width="36"
+            height="36"
+            style="object-fit: contain; display: block;"
+            loading="lazy"
+          />
+          <span class="card-btn-label">Explore</span>
+          <span class="card-btn-title">IHE Delft WASH Scholarships</span>
+          <svg class="card-btn-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+
+      </div><!-- /.buttons-row -->
+    </div><!-- /.container--narrow -->
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 6: SCHOLARSHIP DETAILS
+  ============================================================ -->
+  <section id="scholarship-details" aria-label="Scholarship details" style="padding-top: 40px;">
+    <div class="container--narrow">
+      <div class="text-center">
+        <span class="section-label">Rotary South Pacific</span>
+        <h2 class="section-title section-title--center" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">Rotary South Pacific WASH Scholarship</h2>
+        <span class="gold-bar" aria-hidden="true" style="width: 80px; height: 4px; margin: 16px auto 0; display: block;"></span>
+      </div>
+
+      <div class="details-body">
+        <p>
+          The Rotary South Pacific WASH Scholarship is designed to increase professional WASH capacity in the South Pacific by annually funding one or more Rotary scholars at Griffith University's award-winning International WaterCentre (IWC) in Brisbane, QLD, Australia. Rotary WASH scholars will spend two trimesters in residence at IWC and complete a third trimester back home in the islands leading a WASH project or program.
+        </p>
+      </div>
+
+      <p class="details-recruitment-notice">Recruitment for potential WASH scholar/s is underway</p>
+
+    </div><!-- /.container--narrow -->
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 7: APPLICATION TIMELINE
+  ============================================================ -->
+  <section id="timeline" aria-label="Application timeline">
+    <div class="container--narrow">
+      <div class="text-center">
+        <span class="section-label">Application Process</span>
+        <h2 class="section-title section-title--center" style="font-size: clamp(1.4rem, 3vw, 2rem);">Timeline</h2>
+        <span class="gold-bar" aria-hidden="true" style="margin: 14px auto 48px; display: block;"></span>
+      </div>
+
+      <!-- Timeline list -->
+      <ol class="timeline-list" aria-label="Scholarship application timeline">
+
+        <!-- Item 1 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">April to May 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">April to May 2026</span>
+            Prospective scholars should connect with a local Rotary Club for sponsorship. They should also review the applications and gather materials to apply to Griffith University Graduate School. Ask questions.
+          </div>
+        </li>
+
+        <!-- Item 2 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">June 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">June 2026</span>
+            Submit applications to Griffith University.
+          </div>
+        </li>
+
+        <!-- Item 3 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">July 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">July 2026</span>
+            Complete Rotary scholarship application.
+          </div>
+        </li>
+
+        <!-- Item 4 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">1 August 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">1 August 2026</span>
+            Last day to submit Rotary application with Griffith University acceptance letter. Incomplete or late applications will not be accepted.
+          </div>
+        </li>
+
+        <!-- Item 5 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">15 August 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">15 August 2026</span>
+            Selection committee selects top candidate/s. Note: we are hoping to select two scholars, but that will depend on fundraising.
+          </div>
+        </li>
+
+        <!-- Item 6 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">20 August 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">20 August 2026</span>
+            Selected scholars notified.
+          </div>
+        </li>
+
+        <!-- Item 7 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">August – September 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">August – September 2026</span>
+            Global Grants are written by scholarship Rotarians.
+          </div>
+        </li>
+
+        <!-- Item 8 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">30 September 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">30 September 2026</span>
+            Global Grant/s submitted to The Rotary Foundation (TRF).
+          </div>
+        </li>
+
+        <!-- Item 9 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">December 2026</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">December 2026</span>
+            TRF notifies Rotarians whether Global Grants are awarded.
+          </div>
+        </li>
+
+        <!-- Item 10 -->
+        <li class="timeline-item">
+          <div class="timeline-date" aria-hidden="true">February 2027</div>
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-content-date-mobile">February 2027</span>
+            Funded scholars begin studies at Griffith University's International WaterCentre.
+          </div>
+        </li>
+
+      </ol><!-- /.timeline-list -->
+    </div><!-- /.container--narrow -->
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 8: ADDITIONAL SCHOLARSHIP INFORMATION
+  ============================================================ -->
+  <section id="scholarship-info" aria-label="Additional scholarship information" style="padding-bottom: 0;">
+    <div class="container--narrow">
+
+      <!-- Three-Step Process Box -->
+      <div class="info-box" role="region" aria-label="Three-Step Process">
+        <h3 class="info-box-title">Three-Step Process</h3>
+        <p class="info-box-text">
+          It is a three-step process and so takes some time. First, scholars must be accepted into Griffith's Graduate School. Once accepted, applicants can submit the Rotary scholarship application to the committee, attaching the Griffith acceptance letter. The selection committee will then review the applications and rank the scholarship applicants. Depending on funding, a scholarship will be offered to one or more scholars. Once the offer has been accepted, Rotarians write the Global Grant and submit it to TRF, no later than 30 September. It can take up to three months for The Rotary Foundation to review the scholarship grant application.
+        </p>
+      </div>
+
+      <!-- Outcome statement -->
+      <p class="info-outcome">Awarded scholar/s begin their studies in February 2027.</p>
+
+      <!-- Quote block -->
+      <blockquote class="quote-block">
+        <p class="quote-block-text">
+          "I'm just proud that my District 9620 stepped up and provided the necessary funding for this inaugural scholarship."
+        </p>
+        <span class="quote-block-attr">— Robin Archer, District 9620 Scholarship Chair</span>
+      </blockquote>
+
+      <!-- Recruitment notice -->
+      <p class="info-recruitment">
+        Recruitment for scholars and funding for the 2nd Annual Rotary South Pacific WASH Scholarship/s is underway.
+      </p>
+
+      <!-- More information link -->
+      <p class="info-more">
+        More information and the Griffith University and Rotary application are available at:
+        <a
+          href="https://watercentre.org/education/rotary-pacific-scholarship/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="info-link"
+        >https://watercentre.org/education/rotary-pacific-scholarship/</a>
+      </p>
+
+    </div><!-- /.container--narrow -->
+  </section>
+
+
+  <!-- ============================================================
+       DONATE SECTION (botão entre os dois parágrafos, espaçamento reduzido)
+  ============================================================ -->
+  <section id="donate" aria-label="Support the WASH Scholarship">
+    <div style="
+      background: #FFFFFF;
+      padding: 24px 24px 64px;
+      text-align: center;
+    ">
+      <h2 class="section-title section-title--center" style="font-size: clamp(1.2rem, 2.5vw, 1.7rem); margin-bottom: 24px;">Fundraising Efforts for 2nd Annual WASH Scholarship/s Underway</h2>
+      <p style="
+        font-family: 'Open Sans', sans-serif;
+        font-size: 1rem;
+        color: #444444;
+        max-width: 640px;
+        margin: 0 auto 16px;
+        line-height: 1.75;
+      ">
+        If you would like to make a personal donation to help support the Rotary South Pacific WASH Scholarship, you may do so through the button below that connects to the E-Club's PayPal account. As the E-Club of WASH is a New Zealand organization and not a registered charity, your donation is not a tax-deductible expense. You can be assured that your donation will go toward funding Rotary South Pacific WASH Scholarship/s.
+      </p>
+
+      <!-- Donate Now Button (opens modal) -->
+      <button
+        class="donate-btn"
+        id="donate-trigger"
+        aria-label="Donate to support the Rotary South Pacific WASH Scholarship"
+        onclick="openModal('donate-modal')"
+      >
+        Donate Now
+      </button>
+
+      <p style="
+        font-family: 'Open Sans', sans-serif;
+        font-size: 1rem;
+        color: #444444;
+        max-width: 560px;
+        margin: 0 auto 28px;
+        line-height: 1.75;
+      ">
+        Your contribution helps support the next generation of WASH leaders across the South Pacific. Every donation makes a difference.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 9: CONTACT
+  ============================================================ -->
+  <section id="contact" aria-label="Contact the scholarship team">
+    <div class="container--narrow">
+      <div class="text-center">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title section-title--center" style="font-size: clamp(1.3rem, 3vw, 1.8rem);">Contact the Scholarship Team</h2>
+        <span class="gold-bar" aria-hidden="true" style="margin: 14px auto 0; display: block;"></span>
+      </div>
+
+      <p class="contact-intro" style="margin-top: 40px;">
+        If your Rotary Club or District has questions, would like a presentation, or wishes to make a pledge to help fund this strategic initiative, please contact a member of the scholarship team below.
+      </p>
+
+      <!-- Contact cards grid -->
+      <div class="contact-grid">
+
+        <!-- Card 1: Chuck Fisher -->
+        <div class="contact-card">
+          <p class="contact-name">Chuck Fisher</p>
+          <span class="contact-club">E-Club of WASH (D9999)</span>
+          <a href="mailto:carlosrfisher@gmail.com" class="contact-email-link" aria-label="Email Chuck Fisher">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00629B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            carlosrfisher@gmail.com
+          </a>
+        </div>
+
+        <!-- Card 2: Chris Bloore -->
+        <div class="contact-card">
+          <p class="contact-name">Chris Bloore</p>
+          <span class="contact-club">E-Club of WASH (D9999)</span>
+          <a href="mailto:chris@drchris.co.nz" class="contact-email-link" aria-label="Email Chris Bloore">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00629B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            chris@drchris.co.nz
+          </a>
+        </div>
+
+        <!-- Card 3: Robin Archer -->
+        <div class="contact-card">
+          <p class="contact-name">Robin Archer</p>
+          <span class="contact-club">D9620 Scholarship Chair</span>
+          <a href="mailto:ra@bowtie.net.au" class="contact-email-link" aria-label="Email Robin Archer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00629B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            ra@bowtie.net.au
+          </a>
+        </div>
+
+      </div><!-- /.contact-grid -->
+    </div><!-- /.container--narrow -->
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 10: FOOTER
+  ============================================================ -->
+  <footer id="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Column 1: Club Identity -->
+        <div class="footer-col">
+          <a href="#" aria-label="E-Club of WASH — Home">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/6781540008b5461d6425b51e/3e1bb0f4-2363-4264-a3ed-dd233f20e66f/PastedGraphic-1.png?format=1500w"
+              alt="E-Club of WASH, District 9999 - Rotary International"
+              class="footer-logo"
+            />
+          </a>
+          <p class="footer-district">District 9999 | Rotary South Pacific</p>
+          <em class="footer-motto">Service Above Self</em>
+          <p class="footer-desc">
+            A fully digital Rotary E-Club focused on global Water, Sanitation, and Hygiene — connecting WASH practitioners and Rotarians worldwide.
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="https://www.rotarywashclub.org/" target="_blank" rel="noopener noreferrer">Home</a></li>
+            <li><a href="https://www.rotarywashclub.org/schedule-1" target="_blank" rel="noopener noreferrer">Schedule and Events</a></li>
+            <li><a href="#partner-logos" class="footer-active">WASH Scholarship</a></li>
+            <li><a href="https://www.rotarywashclub.org/recent-speakers" target="_blank" rel="noopener noreferrer">Recent Speakers</a></li>
+            <li><a href="https://www.rotarywashclub.org/gallery" target="_blank" rel="noopener noreferrer">Gallery</a></li>
+            <li><a href="https://www.rotarywashclub.org/contact" target="_blank" rel="noopener noreferrer">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Useful Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Useful Links</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="https://www.rotary.org/en" target="_blank" rel="noopener noreferrer">Rotary International</a></li>
+            <li><a href="https://watercentre.org" target="_blank" rel="noopener noreferrer">International WaterCentre</a></li>
+            <li><a href="https://rotarysouthpacific.org/" target="_blank" rel="noopener noreferrer">Rotary South Pacific</a></li>
+            <li><a href="https://rotarydistrict9999.org/" target="_blank" rel="noopener noreferrer">District 9999</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /.footer-grid -->
+    </div><!-- /.container -->
+
+    <!-- Footer Bottom Bar -->
+    <div class="footer-bottom">
+      <p>Copyright 2026 E-Club of WASH, District 9999. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       MODAL 1: WASH IN SOUTH PACIFIC
+  ============================================================ -->
+  <div
+    id="wash-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wash-modal-title"
+    tabindex="-1"
+  >
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Close modal" onclick="closeModal('wash-modal')">×</button>
+
+      <h2 class="modal-title" id="wash-modal-title" style="text-align: center;">Water, Sanitation and Hygiene (WASH) in the South Pacific</h2>
+
+      <div class="modal-body">
+        <p>
+          Across the South Pacific, access to safe water, sanitation, and hygiene remains one of the region's most urgent development challenges. Despite progress in recent decades, millions of people across Pacific Island countries still lack reliable access to clean drinking water, safe toilets, and basic handwashing facilities.
+        </p>
+        <p>
+          The impacts are significant. Unsafe water, poor sanitation, and inadequate hygiene contribute to diarrheal disease, child illness, malnutrition, school absenteeism, and reduced economic productivity. The World Health Organization estimates that more than 84,000 people in the Western Pacific Region die each year from water-related diseases.
+        </p>
+
+        <h3 class="modal-section-heading" style="text-align: center;">The Scale of the Challenge</h3>
+        <p>While some Pacific Island countries report relatively high access to basic drinking water services, major inequalities remain between urban centres and remote outer islands. Current regional data shows:</p>
+        <ul class="modal-two-col-list">
+          <li>Approximately 5 million people in the Pacific still lack access to basic drinking water services.</li>
+          <li>The Pacific region is not on track to achieve universal WASH access by 2030 without major acceleration in investment and implementation.</li>
+          <li>In the Solomon Islands, only 67% of people have access to basic drinking water services, while access in Kiribati is around 76%.</li>
+          <li>Access to basic sanitation remains critically low: Solomon Islands: 35% / Kiribati: 45% / Vanuatu: 51%</li>
+          <li>Open defecation rates in some communities remain extremely high, reaching up to 45% in the Solomon Islands.</li>
+          <li>Many schools and health facilities still lack reliable handwashing stations, clean water supply, and safe sanitation systems.</li>
+          <li>These challenges are intensified by climate change, population growth, geographic isolation, and limited technical and financial resources.</li>
+        </ul>
+
+        <h3 class="modal-section-heading" style="text-align: center;">Climate Change and Water Security</h3>
+
+        <!-- IMAGEM COM ATRIBUIÇÃO © UNICEF (tamanho reduzido) -->
+        <div style="position: relative; margin-bottom: 24px; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12); max-width: 480px; margin-left: auto; margin-right: auto;">
+          <img
+            src="https://iili.io/CdvWbAx.jpg"
+            alt="Climate change impacts on water security in the Pacific"
+            style="width: 100%; display: block; height: auto;"
+            loading="lazy"
+          />
+          <span style="
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-family: 'Open Sans', sans-serif;
+            font-style: italic;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(0, 0, 0, 0.45);
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+          ">© Unicef</span>
+        </div>
+
+        <p>
+          Pacific Island nations are among the most climate-vulnerable regions in the world. Rising sea levels, saltwater intrusion, cyclones, droughts, flooding, and extreme weather events continue to damage water infrastructure and contaminate freshwater sources. For many low-lying atolls, freshwater lenses are shrinking, while prolonged droughts place additional pressure on already fragile water supplies. Building climate-resilient WASH systems is therefore essential not only for health, but for long-term community resilience, disaster preparedness, and sustainable development.
+        </p>
+
+        <h3 class="modal-section-heading" style="text-align: center;">Why Human Capacity Building Matters</h3>
+        <p>
+          Infrastructure alone is not enough. Many WASH systems across the Pacific fail prematurely because communities, utilities, schools, and local governments often lack the technical skills, resources, governance structures, and maintenance capacity required for long-term operation.
+        </p>
+        <!-- Parágrafo de ênfase separado -->
+        <p style="font-weight: 600; font-size: 1rem; color: #0D2B4E; margin-bottom: 16px;">
+          Building human capacity is one of the most important investments in sustainable WASH development.
+        </p>
+        <!-- Texto em negrito/itálico antes da lista -->
+        <p style="font-weight: 700; font-style: italic; margin-bottom: 8px;">
+          Effective WASH programmes must strengthen:
+        </p>
+        <ul class="modal-two-col-list">
+          <li>Local technical skills for operation and maintenance</li>
+          <li>Community water governance and management</li>
+          <li>Financial planning and asset management</li>
+          <li>Hygiene education and behaviour change</li>
+          <li>Women's leadership and community participation</li>
+          <li>Data collection, monitoring, and reporting</li>
+          <li>Emergency preparedness and disaster response capability</li>
+        </ul>
+
+        <h3 class="modal-section-heading" style="text-align: center;">Sustainable WASH Solutions for the Pacific</h3>
+        <p>Sustainable WASH solutions in the South Pacific must be:</p>
+        <ul class="modal-two-col-list">
+          <li>Climate-resilient</li>
+          <li>Community-led</li>
+          <li>Inclusive and accessible</li>
+          <li>Affordable and maintainable</li>
+          <li>Adapted for remote island environments</li>
+        </ul>
+
+        <!-- ESTRUTURA DE CAIXAS COM IMAGENS LATERAIS -->
+        <div style="display: flex; flex-direction: column; gap: 16px; margin: 20px 0;">
+
+          <!-- Linha 1: Safe Water Systems + imagem à direita -->
+          <div style="display: flex; gap: 16px; align-items: stretch;">
+            <div class="modal-card" style="flex: 1;">
+              <div class="modal-card-title">Safe Water Systems</div>
+              <p class="modal-card-text">Supporting reliable water supply systems, rainwater harvesting, groundwater protection, desalination, water safety planning, and climate-resilient infrastructure.</p>
+            </div>
+            <div style="position: relative; width: 200px; flex-shrink: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12);">
+              <img
+                src="https://iili.io/Cdr4eyJ.jpg"
+                alt="Safe water systems"
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                loading="lazy"
+              />
+              <span style="
+                position: absolute;
+                bottom: 8px;
+                right: 12px;
+                font-family: 'Open Sans', sans-serif;
+                font-style: italic;
+                font-size: 0.7rem;
+                color: rgba(255, 255, 255, 0.85);
+                background: rgba(0, 0, 0, 0.45);
+                padding: 2px 8px;
+                border-radius: 4px;
+                letter-spacing: 0.3px;
+              ">© Unicef</span>
+            </div>
+          </div>
+
+          <!-- Linha 2: Sanitation and Hygiene -->
+          <div class="modal-card">
+            <div class="modal-card-title">Sanitation and Hygiene</div>
+            <p class="modal-card-text">Improving access to safe toilets, wastewater management, handwashing facilities, menstrual hygiene management, and hygiene behaviour change programmes.</p>
+          </div>
+
+          <!-- Linha 3: Capacity Development -->
+          <div class="modal-card">
+            <div class="modal-card-title">Capacity Development</div>
+            <p class="modal-card-text">Training local technicians, community leaders, utilities, schools, and government agencies to sustainably manage WASH services and infrastructure.</p>
+          </div>
+
+          <!-- Linha 4: Community Engagement -->
+          <div class="modal-card">
+            <div class="modal-card-title">Community Engagement</div>
+            <p class="modal-card-text">Working alongside communities to strengthen local ownership, inclusion, gender equity, and long-term sustainability.</p>
+          </div>
+
+          <!-- Linha 5: Climate and Disaster Resilience + imagem à esquerda -->
+          <div style="display: flex; gap: 16px; align-items: stretch;">
+            <div style="position: relative; width: 200px; flex-shrink: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12);">
+              <img
+                src="https://iili.io/Cdrrh5G.webp"
+                alt="Climate and disaster resilience"
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                loading="lazy"
+              />
+              <span style="
+                position: absolute;
+                bottom: 8px;
+                right: 12px;
+                font-family: 'Open Sans', sans-serif;
+                font-style: italic;
+                font-size: 0.7rem;
+                color: rgba(255, 255, 255, 0.85);
+                background: rgba(0, 0, 0, 0.45);
+                padding: 2px 8px;
+                border-radius: 4px;
+                letter-spacing: 0.3px;
+              ">© Unicef</span>
+            </div>
+            <div class="modal-card" style="flex: 1;">
+              <div class="modal-card-title">Climate and Disaster Resilience</div>
+              <p class="modal-card-text">Designing systems that can withstand cyclones, flooding, droughts, and sea-level rise while strengthening emergency preparedness and recovery.</p>
+            </div>
+          </div>
+
+          <!-- Linha 6: Data and Governance -->
+          <div class="modal-card">
+            <div class="modal-card-title">Data and Governance</div>
+            <p class="modal-card-text">Improving WASH planning, monitoring, financing, and evidence-based decision making across Pacific Island countries.</p>
+          </div>
+
+        </div><!-- Fim da estrutura de caixas com imagens -->
+
+        <h3 class="modal-section-heading" style="text-align: center;">Investing in Human Capacity for the Future of the Pacific</h3>
+        <p>
+          Access to clean water, safe sanitation, and hygiene is fundamental to health, education, dignity, economic opportunity, and climate resilience. Investing in WASH infrastructure alone is not enough. Lasting change requires investing equally in people — building the knowledge, leadership, technical skills, and local capacity needed to sustain services for future generations.
+        </p>
+
+        <blockquote class="modal-quote">
+          <p class="modal-quote-text">
+            "The return on investment in the provision of clean water, adequate sanitation and working to strengthen hygiene practices is between $5 and $21 for every dollar invested. Driving WASH program success requires investment first of all in building human capacity."
+          </p>
+          <span class="modal-quote-attr">— Prof. Brian McIntosh, IWC Postgraduate Advisor</span>
+        </blockquote>
+
+        <p>
+          The Rotary South Pacific WASH Scholarship enables young professionals to attain the skills to make a lasting impact in their local and regional communities. IWC's interdisciplinary structure is extremely relevant for Pacific practitioners, who often need to operate across multiple roles simultaneously.
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL 2: INTERNATIONAL WATERCENTRE (IWC)
+  ============================================================ -->
+  <div
+    id="iwc-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="iwc-modal-title"
+    tabindex="-1"
+  >
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Close modal" onclick="closeModal('iwc-modal')">×</button>
+
+      <h2 class="modal-title" id="iwc-modal-title" style="text-align: center;">Why Griffith University's International WaterCentre?</h2>
+
+      <div class="modal-body">
+        <p>
+          The strategic partnership between Rotary and the International WaterCentre (IWC) at Griffith University was forged because IWC's Master in Integrated Water Management is one of the few water master's programs specifically suited to the Pacific reality: small islands, climate pressure, WASH challenges, donor systems, and the need for leaders who can integrate engineering, governance, ecology, and community development together.
+        </p>
+        <p>
+          For these same reasons, South Pacific Islanders should consider the International WaterCentre at Griffith University because the program is unusually aligned with the actual water realities of Pacific Island countries — not just generic engineering or hydrology.
+        </p>
+        <p>
+          The strongest reason to select the IWC is that the program is built around integrated water management, which matches the Pacific's biggest challenges:
+        </p>
+
+        <ul class="modal-two-col-list">
+          <li>Climate vulnerability</li>
+          <li>Small island systems</li>
+          <li>Fragile groundwater</li>
+          <li>Sanitation gaps</li>
+          <li>Disaster resilience</li>
+          <li>Community governance</li>
+          <li>Donor coordination</li>
+          <li>Limited technical capacity</li>
+        </ul>
+
+        <p>
+          Most conventional water engineering degrees focus heavily on large urban infrastructure systems from Europe, North America, or continental Asia. The Griffith/IWC program is intentionally broader and more suited to island contexts.
+        </p>
+        <p>
+          Griffith/IWC teaches "Whole-Water-System Thinking" — what the Pacific needs, as Pacific water problems are rarely just engineering problems. A water issue in Fiji, Samoa, Kiribati, Solomon Islands, or Vanuatu usually also involves:
+        </p>
+
+        <ul class="modal-two-col-list">
+          <li>Land rights</li>
+          <li>Village governance</li>
+          <li>Climate adaptation</li>
+          <li>Public health</li>
+          <li>Donor funding</li>
+          <li>Coastal ecology</li>
+          <li>Disaster response</li>
+          <li>Cultural leadership</li>
+        </ul>
+
+        <p>The Master of Integrated Water Management (MIWM) explicitly combines:</p>
+        <ul class="modal-two-col-list">
+          <li>Engineering</li>
+          <li>Governance</li>
+          <li>Economics</li>
+          <li>Ecology</li>
+          <li>WASH</li>
+          <li>Community engagement</li>
+          <li>Policy</li>
+        </ul>
+
+        <!-- NOVA IMAGEM COM ATRIBUIÇÃO © IWC -->
+        <div style="position: relative; margin-bottom: 24px; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12); max-width: 520px; margin-left: auto; margin-right: auto;">
+          <img
+            src="https://iili.io/C22KR0Q.jpg"
+            alt="International WaterCentre"
+            style="width: 100%; display: block; height: auto;"
+            loading="lazy"
+          />
+          <span style="
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-family: 'Open Sans', sans-serif;
+            font-style: italic;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(0, 0, 0, 0.45);
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+          ">© IWC</span>
+        </div>
+
+        <p>
+          The Program has an Asia-Pacific and Pacific Islands Focus. That matters because many global water programs barely cover:
+        </p>
+        <ul class="modal-single-list">
+          <li>Small island developing states</li>
+          <li>Atoll sanitation</li>
+          <li>Cyclone resilience</li>
+          <li>Decentralized systems</li>
+          <li>Pacific governance realities</li>
+        </ul>
+
+        <p>
+          IWC has a stronger regional orientation than many traditional engineering faculties. It is also strong on WASH and Development, not just utilities. The MIWM program specifically highlights:
+        </p>
+        <ul class="modal-single-list">
+          <li>WASH</li>
+          <li>Development</li>
+          <li>Water finance</li>
+          <li>Urban water management</li>
+          <li>SDG 6 implementation — IWC is ranked in Top Ten universities worldwide with the most impact for reaching SDG 6</li>
+        </ul>
+
+        <blockquote class="modal-quote">
+          <p class="modal-quote-text">
+            "A trusted research and capacity development partner for water security in the Pacific Islands."
+          </p>
+          <span class="modal-quote-attr">— International WaterCentre Strategic Goal</span>
+        </blockquote>
+
+        <!-- Imagem adicionada ao final do conteúdo do modal -->
+        <div style="margin-top: 24px; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12);">
+          <img
+            src="https://iili.io/Bs8PkKB.png"
+            alt="Rotary South Pacific WASH Scholarship"
+            style="width: 100%; display: block; height: auto;"
+            loading="lazy"
+          />
+        </div>
+
+        <p class="modal-cta-text" style="margin-top: 24px;">
+          To find out more about the International WaterCentre go to:
+          <a href="https://watercentre.org/education/" target="_blank" rel="noopener noreferrer" class="info-link">https://watercentre.org/education/</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL 3: IHE DELFT
+  ============================================================ -->
+  <div
+    id="ihe-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ihe-modal-title"
+    tabindex="-1"
+  >
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Close modal" onclick="closeModal('ihe-modal')">×</button>
+
+      <h2 class="modal-title" id="ihe-modal-title" style="text-align: center;">Rotary IHE Delft WASH Scholars are Making an Impact!</h2>
+
+      <div class="modal-body">
+        <p>
+          The IHE Delft Institute for Water Education Rotary WASH scholarship programme, created through a partnership between The Rotary Foundation and IHE Delft in 2011–2012, has trained water and sanitation professionals from developing and emerging countries to address global WASH challenges.
+        </p>
+
+        <h3 class="modal-section-heading" style="text-align: center;">Over the years, the programme has:</h3>
+        <ul class="modal-single-list">
+          <li>Awarded more than 165–200 scholarships to MSc students from dozens of countries.</li>
+          <li>Built a global network of water leaders working in government, NGOs, academia and community projects.</li>
+          <li>Achieved strong return-to-community outcomes — about 86% of graduates returned to their home countries and continued working in the water sector.</li>
+          <li>Supported practical impact projects, including eco-sanitation systems, wastewater treatment, climate adaptation and rural water access projects in Bolivia, India, Africa and Latin America.</li>
+          <li>Strengthened collaboration between Rotary clubs and technical water experts, helping alumni launch and scale community-based WASH initiatives through the RIAS alumni support fund.</li>
+        </ul>
+
+        <p>
+          The programme is widely recognized for producing technically skilled and community-oriented water professionals who combine engineering, policy and leadership to improve public health, sanitation access and sustainable water management worldwide.
+        </p>
+
+        <h3 class="modal-section-heading" style="text-align: center;">Selected Alumni Impact Projects</h3>
+
+        <div class="modal-alumni-item">
+          <div class="modal-alumni-title">Comanche Eco-Sanitation Project (Bolivia)</div>
+          <p class="modal-alumni-text">Three Rotary-sponsored IHE Delft alumni launched an eco-sanitation initiative in Comanche, western Bolivia, focused on sustainable sanitation systems and improved community hygiene. The project became one of the flagship examples highlighted by Rotary as a direct outcome of the scholarship partnership.</p>
+        </div>
+
+        <div class="modal-alumni-item">
+          <div class="modal-alumni-title">Small-Town Sanitation Upgrading Programme (India, Nepal, Bangladesh)</div>
+          <p class="modal-alumni-text">Through his work with BORDA, Garakahalli helped guide water and sanitation planning across eight small towns in South Asia, including sustainable wastewater and sanitation infrastructure projects.</p>
+        </div>
+
+        <div class="modal-alumni-item">
+          <div class="modal-alumni-title">Rewa River Water Supply Scheme (Fiji)</div>
+          <p class="modal-alumni-text">Alumnus Amit Singh managed the Rewa River Water Supply Scheme for Fiji's Water Authority. The project expanded climate-resilient water supply infrastructure financed by international development banks and climate funds.</p>
+        </div>
+
+        <div class="modal-alumni-item">
+          <div class="modal-alumni-title">Pacific Climate Adaptation and Water Governance Projects</div>
+          <p class="modal-alumni-text">Amit Singh later worked through the Pacific Community (SPC) on climate adaptation and mitigation projects across eight Pacific Island countries, including strengthening water-service regulation in Palau and climate adaptation awareness programmes in Niue.</p>
+        </div>
+
+        <div class="modal-alumni-item">
+          <div class="modal-alumni-title">Water Cooperation & Diplomacy Programme (Central and South Asia)</div>
+          <p class="modal-alumni-text">Rotary IHE Delft alumni contributed to a multinational programme involving participants from Afghanistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan, and Iran, focused on transboundary water governance, aquifer diplomacy, and regional stability.</p>
+        </div>
+
+        <div class="modal-alumni-item">
+          <div class="modal-alumni-title">African Water Governance and Climate Resilience Leadership</div>
+          <p class="modal-alumni-text">Multiple women alumni recognized among "100 African Women Leading Africa's Water &amp; Sanitation Future" have led initiatives in sanitation governance, climate resilience, and sustainable development policy across Nigeria, Uganda, Zimbabwe, and Zambia.</p>
+        </div>
+
+        <p>
+          We are grateful to our Rotary IHE Delft colleagues, especially Bas Hendricksen, who helped guide our nascent efforts in getting the Rotary South Pacific WASH Scholarship program at IWC started.
+        </p>
+        <p>
+          In 2025, the E-Club of WASH and an E-Club member donated a combined US$7,000 toward an IHE Delft Rotary scholar global grant. That ongoing pledge has now been transferred to the Rotary South Pacific WASH Scholarship program at IWC.
+        </p>
+
+        <p class="modal-cta-text">
+          To find out more about the IHE Delft Rotary Scholarship program go to:
+          <a href="https://www.un-ihe.org/news/rotary-scholarships-available-msc-water-and-sustainable-development" target="_blank" rel="noopener noreferrer" class="info-link">https://www.un-ihe.org/news/rotary-scholarships-available-msc-water-and-sustainable-development</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 4: DONATION MODAL
+  ============================================================ -->
+  <div
+    id="donate-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="donate-modal-title"
+    tabindex="-1"
+  >
+    <div class="modal-box" style="padding: 0; overflow: hidden;">
+      <button
+        class="modal-close"
+        aria-label="Close modal"
+        onclick="closeModal('donate-modal')"
+        style="z-index: 10; top: 12px; right: 16px; color: #333;"
+      >×</button>
+
+      <div class="donate-modal-grid">
+        <!-- LEFT: Image with UNICEF credit -->
+        <div class="donate-image-side" aria-hidden="true">
+          <div style="position: relative; width: 100%; height: 100%;">
+            <img
+              src="https://iili.io/CFEADf2.webp"
+              alt="Child drinking water"
+              style="width: 100%; height: 100%; object-fit: cover; display: block;"
+              loading="lazy"
+            />
+            <span style="
+              position: absolute;
+              bottom: 8px;
+              right: 12px;
+              font-family: 'Open Sans', sans-serif;
+              font-style: italic;
+              font-size: 0.7rem;
+              color: rgba(255, 255, 255, 0.8);
+              background: rgba(0, 0, 0, 0.35);
+              padding: 2px 8px;
+              border-radius: 4px;
+              letter-spacing: 0.3px;
+            ">© UNICEF</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Donation Form -->
+        <div class="donate-form-side">
+          <h2 class="donate-form-title" id="donate-modal-title">Support the WASH Scholarship</h2>
+          <p class="donate-form-subtitle">Choose an amount to donate via PayPal (USD).</p>
+
+          <div class="amount-options">
+            <button class="amount-btn" data-amount="250" onclick="selectAmount(250)">$250</button>
+            <button class="amount-btn" data-amount="100" onclick="selectAmount(100)">$100</button>
+            <button class="amount-btn" data-amount="50" onclick="selectAmount(50)">$50</button>
+          </div>
+
+          <div class="custom-amount-wrap">
+            <label for="custom-amount">Other amount:</label>
+            <input
+              type="number"
+              id="custom-amount"
+              class="custom-amount-input"
+              placeholder="0.00"
+              min="1"
+              step="0.01"
+              oninput="clearPresetSelection()"
+            />
+          </div>
+
+          <!-- PayPal button (placeholder; replace with actual PayPal link) -->
+          <a
+            href="#"
+            class="donate-paypal-btn"
+            id="donate-paypal-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Donate via PayPal</a>
+
+          <p class="donate-note">
+            Your donation will be directed to the E-Club of WASH PayPal account and used exclusively for the Rotary South Pacific WASH Scholarship.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded JavaScript (formerly script.js) -->
+  <script>
+(function () {
+  'use strict';
+
+  /* ----------------------------------------------------------
+     1. HAMBURGER MENU TOGGLE
+  ---------------------------------------------------------- */
+  var hamburger = document.getElementById('nav-hamburger');
+  var mobileNav = document.getElementById('mobile-nav');
+
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function () {
+      var isOpen = mobileNav.classList.contains('is-open');
+      if (isOpen) {
+        mobileNav.classList.remove('is-open');
+        hamburger.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      } else {
+        mobileNav.classList.add('is-open');
+        hamburger.classList.add('is-open');
+        hamburger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    // Close mobile nav when any link inside it is clicked
+    var mobileLinks = mobileNav.querySelectorAll('a');
+    mobileLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileNav.classList.remove('is-open');
+        hamburger.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------
+     2. NAV SCROLL SHRINK
+  ---------------------------------------------------------- */
+  var header = document.getElementById('site-header');
+
+  function handleScroll() {
+    if (window.scrollY > 60) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  /* ----------------------------------------------------------
+     3. SMOOTH SCROLL FOR NAV LINKS (offset for fixed header)
+  ---------------------------------------------------------- */
+  var allNavLinks = document.querySelectorAll('a[href^="#"]');
+
+  allNavLinks.forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var targetId = this.getAttribute('href');
+      // Only handle if it's a section anchor (not just "#")
+      if (targetId && targetId.length > 1) {
+        var targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          var headerHeight = header ? header.offsetHeight : 72;
+          var targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+          window.scrollTo({
+            top: targetTop,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  });
+
+  /* ----------------------------------------------------------
+     4. TIMELINE INTERSECTION OBSERVER — FADE + SLIDE IN
+  ---------------------------------------------------------- */
+  var timelineItems = document.querySelectorAll('.timeline-item');
+
+  if ('IntersectionObserver' in window && timelineItems.length > 0) {
+    var timelineObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          timelineObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    timelineItems.forEach(function (item) {
+      timelineObserver.observe(item);
+    });
+  } else {
+    // Fallback: show all immediately if no IntersectionObserver support
+    timelineItems.forEach(function (item) {
+      item.classList.add('is-visible');
+    });
+  }
+
+  /* ----------------------------------------------------------
+     5. MODAL SYSTEM
+  ---------------------------------------------------------- */
+  var activeModal = null;
+  var previouslyFocused = null;
+
+  window.openModal = function (modalId) {
+    var overlay = document.getElementById(modalId);
+    if (!overlay) return;
+
+    previouslyFocused = document.activeElement;
+    activeModal = overlay;
+
+    overlay.classList.add('is-open');
+    document.body.classList.add('modal-open');
+
+    // Focus the modal box for accessibility
+    var modalBox = overlay.querySelector('.modal-box');
+    if (modalBox) {
+      modalBox.setAttribute('tabindex', '-1');
+      modalBox.focus();
+    }
+  };
+
+  window.closeModal = function (modalId) {
+    var overlay = document.getElementById(modalId);
+    if (!overlay) return;
+
+    overlay.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    activeModal = null;
+
+    // Return focus to previously focused element
+    if (previouslyFocused) {
+      previouslyFocused.focus();
+      previouslyFocused = null;
+    }
+  };
+
+  // Close on overlay (backdrop) click
+  document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) {
+        closeModal(overlay.id);
+      }
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && activeModal) {
+      closeModal(activeModal.id);
+    }
+  });
+
+}());
+  </script>
+
+  <!-- Inline script for donation amount selection -->
+  <script>
+    (function() {
+      // Amount selection logic
+      var presetButtons = document.querySelectorAll('.amount-btn');
+      var customInput = document.getElementById('custom-amount');
+
+      window.selectAmount = function(amount) {
+        // Clear custom input
+        if (customInput) customInput.value = '';
+        // Highlight selected preset
+        presetButtons.forEach(function(btn) {
+          btn.classList.remove('selected');
+          if (parseInt(btn.getAttribute('data-amount')) === amount) {
+            btn.classList.add('selected');
+          }
+        });
+      };
+
+      window.clearPresetSelection = function() {
+        // Remove selected class from all presets when user types in custom input
+        presetButtons.forEach(function(btn) {
+          btn.classList.remove('selected');
+        });
+      };
+
+      // Ensure only one selection method at a time
+      customInput && customInput.addEventListener('input', function() {
+        if (this.value.length > 0) {
+          clearPresetSelection();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
