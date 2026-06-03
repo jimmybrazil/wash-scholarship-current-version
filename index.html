@@ -312,7 +312,11 @@ img {
   align-items: center;
 }
 
-/* Left column — Announcement */
+/* Left column — Announcement (centralizado) */
+.announcement-col {
+  text-align: center;
+}
+
 .announcement-label {
   color: #00BFFF;
   font-size: 0.75rem;
@@ -338,15 +342,12 @@ img {
   margin: 10px 0;
 }
 
-.announcement-line2 {
-  font-family: Georgia, serif;
-  color: #00629B;
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  line-height: 1.3;
+/* announcement-line2 replaced by image */
+.announcement-line2-img {
   display: block;
+  margin: 10px auto;
+  max-width: 100%;
+  height: auto;
 }
 
 .announcement-line3 {
@@ -391,6 +392,7 @@ img {
   color: #666666;
   font-size: 0.875rem;
   line-height: 1.7;
+  text-align: left;
 }
 
 /* ============================================================
@@ -499,6 +501,33 @@ img {
   margin-top: 12px;
   font-style: italic;
   font-family: 'Open Sans', sans-serif;
+}
+
+/* Donation button below video caption */
+.video-donate-btn {
+  display: inline-block;
+  background: #00629B;
+  color: #FFFFFF;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 16px;
+  text-align: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 98, 155, 0.3);
+}
+
+.video-donate-btn:hover {
+  background: #003F6B;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 98, 155, 0.4);
 }
 
 /* ============================================================
@@ -1774,7 +1803,7 @@ img {
 
 
   <!-- ============================================================
-       SECTION 2: PAGE HERO BANNER — PARTNER LOGOS
+       SECTION 2: PARTNER LOGOS HERO BANNER
   ============================================================ -->
   <section id="partner-logos" aria-label="Partnership logos">
     <div class="container">
@@ -1809,16 +1838,20 @@ img {
     <div class="container">
       <div class="headline-video-grid">
 
-        <!-- LEFT: Headline Announcement -->
+        <!-- LEFT: Headline Announcement (centralizado) -->
         <div class="announcement-col">
           <span class="announcement-label">Inaugural Scholarship</span>
 
           <span class="announcement-line1">District 9620 Helps Launch Inaugural</span>
           <div class="announcement-spacer-sm" aria-hidden="true"></div>
-          <span class="announcement-line2">Rotary South Pacific WASH Scholarship</span>
+          <!-- Imagem no lugar do texto "Rotary South Pacific WASH Scholarship" -->
+          <img
+            src="https://iili.io/CFixM8l.png"
+            alt="Rotary South Pacific WASH Scholarship Logo"
+            class="announcement-line2-img"
+          />
 
-          <!-- Gold underline bar -->
-          <span class="gold-bar gold-bar--left gold-bar--wide" aria-hidden="true"></span>
+          <!-- Gold underline bar REMOVIDA -->
 
           <span class="announcement-line3">to support a</span>
           <div class="announcement-spacer-xs" aria-hidden="true"></div>
@@ -1851,6 +1884,10 @@ img {
             </video>
           </div>
           <p class="video-caption">Inaugural Rotary South Pacific WASH Scholarship Recipient</p>
+          <!-- Botão azul que leva à seção de doações (rolagem suave com offset do cabeçalho) -->
+          <div class="text-center">
+            <button class="video-donate-btn" id="donate-scroll-btn">Learn more about donations</button>
+          </div>
         </div>
 
       </div><!-- /.headline-video-grid -->
@@ -2451,7 +2488,7 @@ img {
 
         <h3 class="modal-section-heading" style="text-align: center;">Climate Change and Water Security</h3>
 
-        <!-- IMAGEM COM ATRIBUIÇÃO © UNICEF (tamanho reduzido) -->
+        <!-- IMAGEM COM ATRIBUIÇÃO © UNICEF (uppercase, sem itálico) -->
         <div style="position: relative; margin-bottom: 24px; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12); max-width: 480px; margin-left: auto; margin-right: auto;">
           <img
             src="https://iili.io/CdvWbAx.jpg"
@@ -2464,14 +2501,13 @@ img {
             bottom: 8px;
             right: 12px;
             font-family: 'Open Sans', sans-serif;
-            font-style: italic;
             font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.85);
             background: rgba(0, 0, 0, 0.45);
             padding: 2px 8px;
             border-radius: 4px;
             letter-spacing: 0.3px;
-          ">© Unicef</span>
+          ">© UNICEF</span>
         </div>
 
         <p>
@@ -2531,14 +2567,13 @@ img {
                 bottom: 8px;
                 right: 12px;
                 font-family: 'Open Sans', sans-serif;
-                font-style: italic;
                 font-size: 0.7rem;
                 color: rgba(255, 255, 255, 0.85);
                 background: rgba(0, 0, 0, 0.45);
                 padding: 2px 8px;
                 border-radius: 4px;
                 letter-spacing: 0.3px;
-              ">© Unicef</span>
+              ">© UNICEF</span>
             </div>
           </div>
 
@@ -2574,14 +2609,13 @@ img {
                 bottom: 8px;
                 right: 12px;
                 font-family: 'Open Sans', sans-serif;
-                font-style: italic;
                 font-size: 0.7rem;
                 color: rgba(255, 255, 255, 0.85);
                 background: rgba(0, 0, 0, 0.45);
                 padding: 2px 8px;
                 border-radius: 4px;
                 letter-spacing: 0.3px;
-              ">© Unicef</span>
+              ">© UNICEF</span>
             </div>
             <div class="modal-card" style="flex: 1;">
               <div class="modal-card-title">Climate and Disaster Resilience</div>
@@ -2684,7 +2718,7 @@ img {
           <li>Policy</li>
         </ul>
 
-        <!-- NOVA IMAGEM COM ATRIBUIÇÃO © IWC -->
+        <!-- NOVA IMAGEM COM ATRIBUIÇÃO © IWC (sem itálico) -->
         <div style="position: relative; margin-bottom: 24px; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12); max-width: 520px; margin-left: auto; margin-right: auto;">
           <img
             src="https://iili.io/C22KR0Q.jpg"
@@ -2697,7 +2731,6 @@ img {
             bottom: 8px;
             right: 12px;
             font-family: 'Open Sans', sans-serif;
-            font-style: italic;
             font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.85);
             background: rgba(0, 0, 0, 0.45);
@@ -2858,7 +2891,7 @@ img {
       >×</button>
 
       <div class="donate-modal-grid">
-        <!-- LEFT: Image with UNICEF credit -->
+        <!-- LEFT: Image with UNICEF credit (uppercase, sem itálico) -->
         <div class="donate-image-side" aria-hidden="true">
           <div style="position: relative; width: 100%; height: 100%;">
             <img
@@ -2872,7 +2905,6 @@ img {
               bottom: 8px;
               right: 12px;
               font-family: 'Open Sans', sans-serif;
-              font-style: italic;
               font-size: 0.7rem;
               color: rgba(255, 255, 255, 0.8);
               background: rgba(0, 0, 0, 0.35);
@@ -3082,6 +3114,24 @@ img {
       closeModal(activeModal.id);
     }
   });
+
+  /* ----------------------------------------------------------
+     6. DONATE SCROLL BUTTON (with offset for fixed header)
+  ---------------------------------------------------------- */
+  var donateScrollBtn = document.getElementById('donate-scroll-btn');
+  if (donateScrollBtn) {
+    donateScrollBtn.addEventListener('click', function () {
+      var donateSection = document.getElementById('donate');
+      if (donateSection) {
+        var headerHeight = header ? header.offsetHeight : 72;
+        var targetTop = donateSection.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+        window.scrollTo({
+          top: targetTop,
+          behavior: 'smooth'
+        });
+      }
+    });
+  }
 
 }());
   </script>
