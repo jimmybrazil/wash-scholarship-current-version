@@ -1827,8 +1827,6 @@ img {
     }
   </style>
 
-  <!-- PayPal SDK -->
-  <script src="https://www.paypal.com/sdk/js?client-id=BAASfESlCZB1S1RBQ72dVe8CbPwqh-VywehAM7bSzDTj7K16vTru0iJNMjfGhB2MwU-bxZoxe7hcTpp84k&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
 </head>
 
 <body>
@@ -3005,11 +3003,6 @@ img {
 
           <!-- PayPal Hosted Button -->
           <div id="paypal-container-GUEBGS4KJQJ86"></div>
-          <script>
-            paypal.HostedButtons({
-              hostedButtonId: "GUEBGS4KJQJ86",
-            }).render("#paypal-container-GUEBGS4KJQJ86");
-          </script>
 
           <p class="donate-note">
             Thank you for supporting the next generation of WASH leaders across the Pacific. Every donation makes a difference.
@@ -3205,10 +3198,63 @@ img {
     });
   }
 
+  /* ----------------------------------------------------------
+     8. PAYPAL HOSTED BUTTON RENDER
+  ---------------------------------------------------------- */
+  function initPayPal() {
+    var container = document.getElementById('paypal-container-GUEBGS4KJQJ86');
+    if (!container) return;
+
+    if (window.paypal && window.paypal.HostedButtons) {
+      window.paypal.HostedButtons({
+        hostedButtonId: 'GUEBGS4KJQJ86'
+      }).render('#paypal-container-GUEBGS4KJQJ86');
+    } else {
+      // SDK ainda não carregou — tenta novamente em 500ms (máx. 10x)
+      var attempts = 0;
+      var interval = setInterval(function () {
+        attempts++;
+        if (window.paypal && window.paypal.HostedButtons) {
+          clearInterval(interval);
+          window.paypal.HostedButtons({
+            hostedButtonId: 'GUEBGS4KJQJ86'
+          }).render('#paypal-container-GUEBGS4KJQJ86');
+        } else if (attempts >= 10) {
+          clearInterval(interval);
+          console.warn('[PayPal] SDK não carregou após 10 tentativas.');
+          // Exibe fallback visível ao usuário
+          if (container) {
+            container.innerHTML =
+              '<p style="color:#c0392b;font-family:sans-serif;font-size:0.9rem;">' +
+              'Não foi possível carregar o botão de doação. ' +
+              'Por favor, tente recarregar a página.</p>';
+          }
+        }
+      }, 500);
+    }
+  }
+
+  // Dispara após DOM pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPayPal);
+  } else {
+    initPayPal();
+  }
+
 }());
   </script>
 
-
+  <!--
+    PayPal SDK carregado aqui (final do <body>) em vez do <head> porque:
+    - O componente hosted-buttons depende do DOM já existente para fazer
+      o render(); carregar no <head> sem defer causaria execução antes
+      do container #paypal-container-GUEBGS4KJQJ86 existir.
+    - O PayPal SDK não suporta `defer` de forma confiável com hosted-buttons,
+      pois injeta iframes e scripts secundários de forma síncrona durante
+      a inicialização. Mover para o final do <body> é a abordagem
+      oficialmente recomendada pela documentação PayPal JS SDK.
+  -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAASfESlCZB1S1RBQ72dVe8CbPwqh-VywehAM7bSzDTj7K16vTru0iJNMjfGhB2MwU-bxZoxe7hcTpp84k&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
 
 </body>
 </html>
