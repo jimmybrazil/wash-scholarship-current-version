@@ -1270,6 +1270,7 @@ img {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow-y: auto;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -1643,24 +1644,59 @@ img {
       transform: translateY(-3px);
     }
 
-    /* Donation modal custom layout */
+    /* ============================================================
+       DONATION MODAL — SIZING & SCROLL FIXES
+       Only overrides for #donate-modal — no other modals affected
+    ============================================================ */
+
+    /* 1. Donate modal overlay: ensure centering + scrollable fallback */
+    #donate-modal.modal-overlay {
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* 2. Donate modal box: reduced max dimensions to fit viewport */
+    #donate-modal .modal-box {
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 0;
+    }
+
+    /* 3. Donate modal grid: remove fixed min-height, cap height */
     .donate-modal-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      min-height: 520px;
-    }
-
-    .donate-image-side {
-      position: relative;
+      min-height: auto;
+      max-height: 82vh;
       overflow: hidden;
-      min-height: 100%;
     }
 
+    /* 4. Donate image side: constrained height, image fills slot */
+    .donate-image-side {
+      max-height: 82vh;
+      overflow: hidden;
+    }
+
+    .donate-image-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 5. Donate form side: reduced padding, scrollable */
     .donate-form-side {
-      padding: 48px 36px 40px;
+      padding: 32px 28px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      gap: 24px;
+      overflow-y: auto;
+      max-height: 82vh;
     }
 
     .donate-form-title {
@@ -1771,19 +1807,28 @@ img {
       line-height: 1.5;
     }
 
+    /* 6. Mobile overrides for donate modal */
     @media (max-width: 768px) {
       .donate-modal-grid {
         grid-template-columns: 1fr;
-        min-height: auto;
+        max-height: none;
+        overflow: visible;
       }
+
       .donate-image-side {
-        display: none; /* hide image on mobile for cleaner layout */
+        display: none;
       }
+
       .donate-form-side {
-        padding: 40px 20px;
+        padding: 28px 20px;
+        max-height: 85vh;
+        overflow-y: auto;
       }
     }
   </style>
+
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAASfESlCZB1S1RBQ72dVe8CbPwqh-VywehAM7bSzDTj7K16vTru0iJNMjfGhB2MwU-bxZoxe7hcTpp84k&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
 </head>
 
 <body>
@@ -2957,38 +3002,15 @@ img {
         <!-- RIGHT: Donation Form -->
         <div class="donate-form-side">
           <h2 class="donate-form-title" id="donate-modal-title">Support the WASH Scholarship</h2>
-          <p class="donate-form-subtitle">Choose an amount to donate via PayPal (USD).</p>
 
-          <div class="amount-options">
-            <button class="amount-btn" data-amount="250" onclick="selectAmount(250)">$250</button>
-            <button class="amount-btn" data-amount="100" onclick="selectAmount(100)">$100</button>
-            <button class="amount-btn" data-amount="50" onclick="selectAmount(50)">$50</button>
-          </div>
+          <!-- PayPal Hosted Button -->
+          <div id="paypal-container-GUEBGS4KJQJ86"></div>
+          <script>
+            paypal.HostedButtons({
+              hostedButtonId: "GUEBGS4KJQJ86",
+            }).render("#paypal-container-GUEBGS4KJQJ86");
+          </script>
 
-          <div class="custom-amount-wrap">
-            <label for="custom-amount">Other amount:</label>
-            <input
-              type="number"
-              id="custom-amount"
-              class="custom-amount-input"
-              placeholder="0"
-              min="1"
-              step="1"
-              inputmode="numeric"
-              oninput="clearPresetSelection(); enforceInteger(this)"
-            />
-          </div>
-
-          <!-- PayPal button (placeholder; replace with actual PayPal link) -->
-          <a
-            href="#"
-            class="donate-paypal-btn"
-            id="donate-paypal-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Donate via PayPal</a>
-
-          <!-- TEXTO ALTERADO CONFORME SOLICITADO -->
           <p class="donate-note">
             Thank you for supporting the next generation of WASH leaders across the Pacific. Every donation makes a difference.
           </p>
@@ -3186,60 +3208,7 @@ img {
 }());
   </script>
 
-  <!-- Inline script for donation amount selection + integer enforcement -->
-  <script>
-    (function() {
-      // Amount selection logic
-      var presetButtons = document.querySelectorAll('.amount-btn');
-      var customInput = document.getElementById('custom-amount');
 
-      // Function to enforce integer value in the custom input
-      window.enforceInteger = function(inputElement) {
-        if (!inputElement) return;
-        let rawValue = inputElement.value;
-        if (rawValue === '' || rawValue === null) return;
-        let numberValue = Number(rawValue);
-        if (isNaN(numberValue)) {
-          inputElement.value = '';
-          return;
-        }
-        // Round down to nearest integer (floor) for positive numbers
-        let integerValue = Math.floor(numberValue);
-        if (integerValue < 1) integerValue = 1;
-        inputElement.value = integerValue;
-      };
-
-      window.selectAmount = function(amount) {
-        // Clear custom input
-        if (customInput) customInput.value = '';
-        // Highlight selected preset
-        presetButtons.forEach(function(btn) {
-          btn.classList.remove('selected');
-          if (parseInt(btn.getAttribute('data-amount')) === amount) {
-            btn.classList.add('selected');
-          }
-        });
-      };
-
-      window.clearPresetSelection = function() {
-        // Remove selected class from all presets when user types in custom input
-        presetButtons.forEach(function(btn) {
-          btn.classList.remove('selected');
-        });
-      };
-
-      // Ensure only one selection method at a time + integer validation
-      if (customInput) {
-        customInput.addEventListener('input', function() {
-          clearPresetSelection();
-          enforceInteger(this);
-        });
-        customInput.addEventListener('blur', function() {
-          enforceInteger(this);
-        });
-      }
-    })();
-  </script>
 
 </body>
 </html>
